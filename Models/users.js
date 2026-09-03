@@ -22,18 +22,25 @@ const userSchema = new mongoose.Schema({
         enum: ['Male', 'Female', 'Other'],
         required: true
     },
+    hasAdminAccess: {
+        type: boolean,
+        default: false
+    },
     role: {
         type: String,
-        enum: ['admin', 'user'],
+        enum: ['admin', 'storeKeeper', 'salesRep', 'superAdmin'], // define the roles 
         default: 'user'
     },
     phone: {
         type: String,
         required: true
     },
-    timestamps: true  // Automatically adds createdAt and updatedAt fields
-});
+      // Automatically adds createdAt and updatedAt fields
+},
+    {timestamps: true}
+);
 
 //create model from schema
 const User = mongoose.model('User', userSchema);
+
 module.exports = User;

@@ -4,6 +4,10 @@ const productSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    size:{
+        type: String,
+        required: true
+    },
     description: {
         type: String,
         required: true
@@ -12,16 +16,18 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    category: {
-        type: String,
-        required: true
-    },
     quantity: {
         type: Number,
         required: true
     },
-    timestamps: true  // Automatically adds createdAt and updatedAt fields
-});
-
+    color: {
+        type: String,
+    }
+    
+},
+    {timestamps: true }
+);
 //create model from schema
 const Product = mongoose.model('Product', productSchema);
+
+module.exports = Product;
